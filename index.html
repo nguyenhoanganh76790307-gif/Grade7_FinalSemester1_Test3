@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>English 7 – Semester 1 · Mock Test 3</title>
+<style>
+:root{--bg:#f5f7fa;--card:#fff;--ink:#1f2933;--line:#d9e0e8;--acc:#1d4e89;--on:#fff;--box:#eef3f9;--ok:#1b7f3b;--okb:#e6f5ea;--bad:#b3261e;--badb:#fdeceb}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#12161c;--card:#1b212a;--ink:#e6ebf1;--line:#2d3643;--acc:#6aa7e8;--on:#0d1b2e;--box:#20293a;--ok:#6fd08c;--okb:#183323;--bad:#ff8a80;--badb:#3a1f1d}}
+*{box-sizing:border-box}html{scroll-padding-top:170px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+header{position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;z-index:2}
+header div,nav,main{max-width:860px;margin:auto}
+header div{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:1rem;margin:0;flex:1 1 220px;color:var(--acc)}
+#timer{font-weight:700;font-variant-numeric:tabular-nums}#timer.low{color:var(--bad)}
+button{font:inherit;font-weight:600;cursor:pointer;padding:8px 16px;border-radius:8px;border:1px solid var(--acc);background:var(--acc);color:var(--on)}
+nav{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+nav a{width:30px;text-align:center;border:1px solid var(--line);border-radius:6px;font-size:.8rem;text-decoration:none;color:var(--ink)}
+nav a.ans{background:var(--acc);color:var(--on)}nav a.ok{background:var(--okb);border-color:var(--ok)}nav a.bad{background:var(--badb);border-color:var(--bad)}
+main{padding:16px}
+h2{font-size:1rem;margin:28px 0 10px;padding:8px 12px;border-left:4px solid var(--acc);background:var(--box)}
+.ctx,article,#summary:not(:empty),.intro{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:14px}
+.opt{display:flex;gap:10px;margin-top:6px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;cursor:pointer}
+.opt:has(:checked){border-color:var(--acc);background:var(--box)}
+.opt.right{border-color:var(--ok);background:var(--okb)}.opt.wrong{border-color:var(--bad);background:var(--badb)}
+.fb{margin-top:10px;padding:10px 12px;background:var(--box);border-left:4px solid var(--bad);border-radius:8px}.fb.ok{border-color:var(--ok)}
+.big{font-size:2.2rem;font-weight:800;color:var(--acc)}
+.mistakes .correct{display:none}[hidden]{display:none!important}
+</style></head><body>
+<header><div><h1>English 7 – Semester 1 · Mock Test 3</h1><span id="count"></span><span id="timer">60:00</span><button id="submit" hidden>Submit</button></div><nav id="pal" aria-label="Question navigator"></nav></header>
+<main>
+<div class="intro" id="intro"><p>32 multiple-choice questions on Units 1–6 (no listening section). You have <b>60 minutes</b>. The test is submitted automatically when time is up. Answers and explanations appear after you submit.</p><button id="start">Start the test</button></div>
+<div id="summary"></div><div id="quiz" hidden></div>
+</main>
+<script>
+const DATA=[{"d": 1, "sec": "Choose the word whose underlined part is pronounced differently from the other three.", "stem": "", "opts": ["<u>h</u>ealth", "<u>h</u>onest", "<u>h</u>abit", "<u>h</u>elpful"], "ans": "B", "exp": "The “h” in “honest” is silent.", "ctx": ""}, {"d": 2, "sec": "Choose the word whose underlined part is pronounced differently from the other three.", "stem": "", "opts": ["s<u>u</u>nburn", "b<u>u</u>sy", "h<u>u</u>ngry", "n<u>u</u>t"], "ans": "B", "exp": "“busy” has /ɪ/; the others have /ʌ/.", "ctx": ""}, {"d": 3, "sec": "Choose the word whose primary stress is different from that of the other three.", "stem": "", "opts": ["litter", "orphan", "rubbish", "repair"], "ans": "D", "exp": "“repair” is stressed on the 2nd syllable, the others on the 1st.", "ctx": ""}, {"d": 4, "sec": "Choose the word whose primary stress is different from that of the other three.", "stem": "", "opts": ["benefit", "exercise", "volunteer", "energy"], "ans": "C", "exp": "“volunteer” is stressed on the 3rd syllable, the others on the 1st.", "ctx": ""}, {"d": 5, "sec": "Choose the correct answer to each of the following questions.", "stem": "Wear sunscreen, ______ you may get sunburnt.", "opts": ["so", "but", "because", "or"], "ans": "D", "exp": "“or” = if you don’t.", "ctx": ""}, {"d": 6, "sec": "Choose the correct answer to each of the following questions.", "stem": "Dentists advise us to avoid ______ too many sweets.", "opts": ["to eat", "eat", "ate", "eating"], "ans": "D", "exp": "avoid + V-ing.", "ctx": ""}, {"d": 7, "sec": "Choose the correct answer to each of the following questions.", "stem": "Last Sunday, our group ______ over fifty warm coats.", "opts": ["collects", "collected", "has collected", "was collect"], "ans": "B", "exp": "“Last Sunday” takes the past simple.", "ctx": ""}, {"d": 8, "sec": "Choose the correct answer to each of the following questions.", "stem": "Only ______ students signed up, so we need more helpers.", "opts": ["a few", "a little", "much", "little"], "ans": "A", "exp": "“a few” goes with plural countable nouns.", "ctx": ""}, {"d": 9, "sec": "Choose the correct answer to each of the following questions.", "stem": "“I’ve had a sore throat since yesterday.” – “______”", "opts": ["Congratulations!", "That’s great news.", "Yes, please.", "You’d better drink some warm water."], "ans": "D", "exp": "It gives suitable advice.", "ctx": ""}, {"d": 10, "sec": "Read the announcement and choose the best option for each blank.", "stem": "Blank (10)", "opts": ["cleanly", "more clean", "cleanest", "cleaner"], "ans": "D", "exp": "make + object + adjective (comparative).", "ctx": "<p><b>CLEAN-UP DAY</b></p><p>Let’s work together to make our neighbourhood (10) ______. We will meet (11) ______ the park gate at 7 a.m. Please wear gloves to protect (12) ______ from sharp objects.</p>"}, {"d": 11, "sec": "Read the announcement and choose the best option for each blank.", "stem": "Blank (11)", "opts": ["on", "at", "to", "of"], "ans": "B", "exp": "at the gate.", "ctx": ""}, {"d": 12, "sec": "Read the announcement and choose the best option for each blank.", "stem": "Blank (12)", "opts": ["yourself", "you", "your", "yours"], "ans": "A", "exp": "protect yourself.", "ctx": ""}, {"d": 13, "sec": "Arrange the sentences and complete the text.", "stem": "Choose the correct order of sentences a–d.", "opts": ["a – c – b – d", "d – c – a – b", "c – a – d – b", "c – d – b – a"], "ans": "C", "exp": "Plan, advertise, collect, deliver.", "ctx": "<p>Our class organised a book drive last term. ______</p><p>a. Next, we put up posters around the school.</p><p>b. Finally, we delivered over 200 books to a village library.</p><p>c. To begin with, we discussed our plan with our teacher.</p><p>d. Soon, students started bringing in their old books.</p>"}, {"d": 14, "sec": "Arrange the sentences and complete the text.", "stem": "Which sentence best ends the text in Question 13?", "opts": ["For example, posters are made of paper.", "Therefore, nobody could read.", "We were proud that our small idea had made a big difference.", "However, libraries have books."], "ans": "C", "exp": "It sums up the result of the project.", "ctx": ""}, {"d": 15, "sec": "Read the text and choose the best option for each blank.", "stem": "Blank (15)", "opts": ["concentrate", "consider", "contain", "control"], "ans": "A", "exp": "concentrate on.", "ctx": "<p>Many teenagers skip breakfast. Without food in the morning, you may find it hard to (15) ______ on your lessons. A healthy breakfast (16) ______ you energy. (17) ______ of sugary cereal, try eggs or fresh fruit. It takes only a few minutes, (18) ______ it is worth it.</p>"}, {"d": 16, "sec": "Read the text and choose the best option for each blank.", "stem": "Blank (16)", "opts": ["takes", "makes", "gives", "does"], "ans": "C", "exp": "give somebody energy.", "ctx": ""}, {"d": 17, "sec": "Read the text and choose the best option for each blank.", "stem": "Blank (17)", "opts": ["Because", "In spite", "In front", "Instead"], "ans": "D", "exp": "instead of = in place of.", "ctx": ""}, {"d": 18, "sec": "Read the text and choose the best option for each blank.", "stem": "Blank (18)", "opts": ["or", "because", "and", "although"], "ans": "C", "exp": "“and” adds a positive point.", "ctx": ""}, {"d": 19, "sec": "Choose the sentence that is closest in meaning to the original one.", "stem": "Walking is not as tiring as jogging.", "opts": ["Walking is more tiring than jogging.", "Jogging is more tiring than walking.", "Jogging is as tiring as walking.", "Jogging is less tiring than walking."], "ans": "B", "exp": "Walking is less tiring, so jogging is more tiring.", "ctx": ""}, {"d": 20, "sec": "Choose the sentence that is closest in meaning to the original one.", "stem": "It’s a good idea for you to get more sleep.", "opts": ["You mustn’t get more sleep.", "You should get more sleep.", "You don’t need more sleep.", "You had a good sleep."], "ans": "B", "exp": "“should” gives advice.", "ctx": ""}, {"d": 21, "sec": "Choose the sentence that is made correctly from the given cues.", "stem": "He / spend / two hours / clean / the beach / yesterday.", "opts": ["He spent two hours to clean the beach yesterday.", "He spends two hours cleaning the beach yesterday.", "He spent two hours cleaning the beach yesterday.", "He spent two hours clean the beach yesterday."], "ans": "C", "exp": "spent + time + V-ing.", "ctx": ""}, {"d": 22, "sec": "Choose the sentence that is made correctly from the given cues.", "stem": "Our club / raise / money / help / elderly people / last month.", "opts": ["Our club raised money to help elderly people last month.", "Our club raised money for help elderly people last month.", "Our club raises money to help elderly people last month.", "Our club raised money to helping elderly people last month."], "ans": "A", "exp": "to-infinitive shows purpose.", "ctx": ""}, {"d": 23, "sec": "Read the sign or notice and choose the correct answer.", "stem": "What does the sign mean?", "opts": ["People must not drop rubbish on the ground.", "People must not walk here.", "Rubbish is sold here.", "People can leave litter here."], "ans": "A", "exp": "“No littering” means do not drop rubbish.", "ctx": "<p><svg viewBox=\"0 0 320 220\" role=\"img\" aria-label=\"NO LITTERING KEEP OUR PARK CLEAN\" style=\"display:block;margin:auto;width:100%;max-width:340px\"><rect x=\"3\" y=\"3\" width=\"314\" height=\"214\" rx=\"18\" fill=\"#2b4e86\" stroke=\"#1b3358\" stroke-width=\"5\"/><circle cx=\"160\" cy=\"84\" r=\"62\" fill=\"#fff\"/><g stroke=\"#222\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"><circle cx=\"142\" cy=\"52\" r=\"9\" fill=\"#222\"/><path d=\"M142 66v34l-14 24M142 100l16 24M142 74l28 12\"/><rect x=\"178\" y=\"94\" width=\"10\" height=\"10\" fill=\"#999\" stroke-width=\"2\"/><path d=\"M188 112l6 6M172 118l5 4\" stroke-width=\"4\"/></g><g fill=\"none\" stroke=\"#d32424\" stroke-width=\"9\"><circle cx=\"160\" cy=\"84\" r=\"62\"/><path d=\"M116 40L204 128\"/></g><g fill=\"#fff\" font-family=\"sans-serif\" font-size=\"18\" font-weight=\"bold\" text-anchor=\"middle\"><text x=\"160\" y=\"177\">NO LITTERING</text><text x=\"160\" y=\"201\">KEEP OUR PARK CLEAN</text></g></svg></p>"}, {"d": 24, "sec": "Read the sign or notice and choose the correct answer.", "stem": "What does the notice mean?", "opts": ["Students under 18 can support the event in another way.", "Students of any age can give blood.", "Students must not attend.", "Only adults can hand out water."], "ans": "A", "exp": "Under-18s can help by handing out water.", "ctx": "<p><b>BLOOD DONATION DAY</b></p><p>Donors must be 18 or over. Younger students are welcome to help by handing out water.</p>"}, {"d": 25, "sec": "Read the passage and choose the correct answer to each question.", "stem": "What is the best title?", "opts": ["Using screens in a healthy way", "How to repair a phone", "Why screens should be banned", "The history of computers"], "ans": "A", "exp": "It covers problems and sensible solutions.", "ctx": "<p>Many teenagers spend hours every day looking at screens. This can cause tired eyes and headaches, and using a phone late at night can disturb sleep.</p><p>To reduce eye strain, some experts suggest the 20-20-20 rule: every 20 minutes, look at something 20 feet (about six metres) away for 20 seconds. It is also wise to stand up and stretch regularly.</p><p>Nevertheless, screens are useful tools for learning and keeping in touch. The key is not to give them up completely but to use them sensibly.</p>"}, {"d": 26, "sec": "Read the passage and choose the correct answer to each question.", "stem": "“reduce” in paragraph 2 is CLOSEST in meaning to ______.", "opts": ["increase", "ignore", "cut down", "measure"], "ans": "C", "exp": "reduce = cut down.", "ctx": ""}, {"d": 27, "sec": "Read the passage and choose the correct answer to each question.", "stem": "“them” in paragraph 3 refers to ______.", "opts": ["teenagers", "experts", "eyes", "screens"], "ans": "D", "exp": "It means giving up screens.", "ctx": ""}, {"d": 28, "sec": "Read the passage and choose the correct answer to each question.", "stem": "Which statement is NOT true?", "opts": ["Screens can cause headaches.", "We should stop using screens completely.", "Night-time phone use may affect sleep.", "Screens can help us learn."], "ans": "B", "exp": "The writer advises sensible use, not giving them up.", "ctx": ""}, {"d": 29, "sec": "Read the passage and choose the correct answer to each question.", "stem": "Following the 20-20-20 rule, after 20 minutes you should ______.", "opts": ["close your eyes for 20 minutes", "look at something far away for 20 seconds", "walk for 20 metres", "sleep for 20 seconds"], "ans": "B", "exp": "See paragraph 2.", "ctx": ""}, {"d": 30, "sec": "Three gaps, four phrases (A–D): choose the best one for each gap. One phrase is not used.", "stem": "Blank (30)", "opts": ["so they look forward to our visits", "because nobody wants to go there", "I have learnt a lot from it", "to chat and play chess with the elderly"], "ans": "C", "exp": "It supports the opinion.", "ctx": "<p>Joining a volunteer group was my best decision this year, and (30) ______. Every Saturday, we visit a nursing home (31) ______. Some residents are lonely, (32) ______.</p>"}, {"d": 31, "sec": "Three gaps, four phrases (A–D): choose the best one for each gap. One phrase is not used.", "stem": "Blank (31)", "opts": ["so they look forward to our visits", "because nobody wants to go there", "I have learnt a lot from it", "to chat and play chess with the elderly"], "ans": "D", "exp": "to-infinitive shows the purpose of the visit.", "ctx": ""}, {"d": 32, "sec": "Three gaps, four phrases (A–D): choose the best one for each gap. One phrase is not used.", "stem": "Blank (32)", "opts": ["so they look forward to our visits", "because nobody wants to go there", "I have learnt a lot from it", "to chat and play chess with the elderly"], "ans": "A", "exp": "“so” gives the result of being lonely.", "ctx": ""}];
+const KEY="e7-hk1-mock-plus-3",LIMIT=60*60*1000,Q=DATA,$=id=>document.getElementById(id);
+let S={end:0,ans:{},done:false,used:0},tick;
+try{Object.assign(S,JSON.parse(localStorage.getItem(KEY)||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let last="",html="";
+Q.forEach(q=>{
+ if(q.sec!==last)html+=`<h2>${last=q.sec}</h2>`;
+ if(q.ctx)html+=`<div class="ctx">${q.ctx}</div>`;
+ html+=`<article id="q${q.d}"><b>Question ${q.d}.</b> ${q.stem}`+q.opts.map((o,i)=>{const L="ABCD"[i];return `<label class="opt" data-l="${L}"><input type="radio" name="q${q.d}" value="${L}"${S.ans[q.d]===L?" checked":""}><span><b>${L}.</b> ${o}</span></label>`}).join("")+`</article>`;
+});
+$("quiz").innerHTML=html;
+$("pal").innerHTML=Q.map(q=>`<a href="#q${q.d}" id="p${q.d}">${q.d}</a>`).join("");
+function refresh(){
+ $("count").textContent=Object.keys(S.ans).length+" / 32 answered";
+ Q.forEach(q=>$("p"+q.d).className=S.ans[q.d]?"ans":"");
+}
+$("quiz").onchange=e=>{
+ if(S.done)return;
+ if(Date.now()>=S.end)return submit();
+ S.ans[e.target.name.slice(1)]=e.target.value;save();refresh();
+};
+function step(){
+ const left=Math.max(0,S.end-Date.now()),s=Math.ceil(left/1000);
+ $("timer").textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+ $("timer").classList.toggle("low",left<=300000);
+ if(!left)submit();
+}
+function begin(){
+ if(!S.end){S.end=Date.now()+LIMIT;save()}
+ $("intro").hidden=true;$("quiz").hidden=false;$("submit").hidden=false;
+ tick=setInterval(step,500);step();
+}
+function submit(){
+ if(S.done)return;
+ S.done=true;S.used=Math.min(LIMIT,LIMIT-(S.end-Date.now()));save();results();
+}
+function results(){
+ clearInterval(tick);
+ $("intro").hidden=true;$("quiz").hidden=false;$("submit").hidden=true;$("timer").textContent="Submitted";
+ let n=0;
+ Q.forEach(q=>{
+  const a=$("q"+q.d),pick=S.ans[q.d],ok=pick===q.ans;if(ok)n++;
+  a.className=ok?"correct":"incorrect";
+  a.querySelectorAll("input").forEach(i=>i.disabled=true);
+  a.querySelectorAll(".opt").forEach(l=>{if(l.dataset.l===q.ans){l.classList.add("right");l.append(" ✔")}else if(l.dataset.l===pick){l.classList.add("wrong");l.append(" ✘")}});
+  a.insertAdjacentHTML("beforeend",`<div class="fb${ok?" ok":""}"><b>${ok?"Correct!":pick?"Incorrect.":"Not answered."} Answer: ${q.ans}</b><br>${q.exp}</div>`);
+  $("p"+q.d).className=ok?"ok":"bad";
+ });
+ const sec=Math.round(S.used/1000);
+ $("summary").innerHTML=`<div class="big">${Math.round(n/32*1000)/100} / 10</div><p>${n} / 32 correct · Time used: ${Math.floor(sec/60)} min ${sec%60} s</p><button id="filter">Show only mistakes</button> <button id="retry">Try again</button>`;
+ $("filter").onclick=e=>{e.target.textContent=$("quiz").classList.toggle("mistakes")?"Show all questions":"Show only mistakes"};
+ $("retry").onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}location.reload()};
+ scrollTo(0,0);
+}
+$("start").onclick=begin;
+let armed=false;
+$("submit").onclick=e=>{
+ const left=32-Object.keys(S.ans).length;
+ if(armed)return submit();
+ armed=true;e.target.textContent=left?`${left} unanswered. Submit?`:"Click again to submit";
+ setTimeout(()=>{armed=false;e.target.textContent="Submit"},4000);
+};
+refresh();
+if(S.done)results();else if(S.end)begin();
+</script></body></html>
